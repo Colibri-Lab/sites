@@ -170,8 +170,12 @@ App.Modules.Sites = class extends Colibri.Modules.Module {
      */
     Check(current) {
         return new Promise((resolve, reject) => {
-            if (App.Device.isElectron) {
-                Colibri.IO.Request.Get('./domain.json', {}, {}, false).then((response) => {
+            const nativeDomainSettings = globalThis.ColibriNativeConfig?.domainSettings;
+            if (App.Native && nativeDomainSettings) {
+                resolve(nativeDomainSettings);
+            } else if (App.Native || App.Device.isElectron) {
+                const domainSettingsUrl = App.Native ? '../domain.json' : './domain.json';
+                Colibri.IO.Request.Get(domainSettingsUrl, {}, {}, false).then((response) => {
                     resolve(JSON.parse(response.result));
                 }).catch(e => {
                     App.Notices.Add(new Colibri.UI.Notice(e.result));
