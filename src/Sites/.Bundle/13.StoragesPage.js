@@ -183,14 +183,14 @@ App.Modules.Sites.StoragesPage = class extends Colibri.UI.Component {
                 }
                 contextmenu.push({ name: 'separator', title: '-' });
                 if (Colibri.UI.Forms.Field.HasParam(node.tag.entry.component, 'list')) {
-                    if (!tag.entry.params.list) {
+                    if (!tag?.entry?.params?.list) {
                         contextmenu.push({ name: 'params-list-show', title: '#{sites-storages-contextmenu-list-show}', icon: Colibri.UI.ContextMenuMark });
                     } else {
                         contextmenu.push({ name: 'params-list-hide', title: '#{sites-storages-contextmenu-list-hide}', icon: Colibri.UI.ContextMenuUnmark });
                     }
                 }
                 if (Colibri.UI.Forms.Field.HasParam(node.tag.entry.component, 'template')) {
-                    if (!tag.entry.params.template) {
+                    if (!tag?.entry?.params?.template) {
                         contextmenu.push({ name: 'params-template-show', title: '#{sites-storages-contextmenu-template-show}', icon: Colibri.UI.ContextMenuMark });
                     } else {
                         contextmenu.push({ name: 'params-template-hide', title: '#{sites-storages-contextmenu-template-hide}', icon: Colibri.UI.ContextMenuUnmark });
@@ -198,14 +198,14 @@ App.Modules.Sites.StoragesPage = class extends Colibri.UI.Component {
                 }
                 contextmenu.push({ name: 'separator', title: '-' });
                 if (Colibri.UI.Forms.Field.HasParam(node.tag.entry.component, 'required')) {
-                    if (!tag.entry.params.required) {
+                    if (!tag?.entry?.params?.required) {
                         contextmenu.push({ name: 'params-required-set', title: '#{sites-storages-contextmenu-required-set}', icon: Colibri.UI.ContextMenuMark });
                     } else {
                         contextmenu.push({ name: 'params-required-unset', title: '#{sites-storages-contextmenu-required-unset}', icon: Colibri.UI.ContextMenuUnmark });
                     }
                 }
                 if (Colibri.UI.Forms.Field.HasParam(node.tag.entry.component, 'readonly')) {
-                    if (!tag.entry.params.readonly) {
+                    if (!tag?.entry?.params?.readonly) {
                         contextmenu.push({ name: 'params-readonly-set', title: '#{sites-storages-contextmenu-readonly-set}', icon: Colibri.UI.ContextMenuMark });
                     } else {
                         contextmenu.push({ name: 'params-readonly-unset', title: '#{sites-storages-contextmenu-readonly-unset}', icon: Colibri.UI.ContextMenuUnmark });
