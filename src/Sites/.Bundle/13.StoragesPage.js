@@ -1403,8 +1403,15 @@ App.Modules.Sites.StoragesPage = class extends Colibri.UI.Component {
                             fields: {
                                 point: {
                                     type: 'varchar', component: 'Select', default: '', desc: '#{sites-storages-fieldlookup-accesspoint-point}', lookup: () => new Promise((rs, rj) => {
-                                        Manage.Store.AsyncQuery('manage.datapoints').then((points) => {
-                                            rs({ result: Object.keys(points).map(k => { return { value: k, title: k }; }) });
+                                        Promise.all([
+                                            Manage.Store.AsyncQuery('manage.datapoints'),
+                                            Manage.Store.AsyncQuery('manage.storages'),    
+                                        ]).then((response) => {
+                                            const datapoints = response[0];
+                                            const storages = response[1].filter((s => s.params.visible && s.module === moduleNode.name));
+                                            const result = Object.keys(datapoints).map(k => { return { value: k, title: k + ' (Data point)' }; });
+                                            result.push(...storages.map(v => ({value: 'storage(' + v.name + ')', title: v.name + ' (Storage)'})));
+                                            rs({ result });
                                         });
                                     })
                                 },
