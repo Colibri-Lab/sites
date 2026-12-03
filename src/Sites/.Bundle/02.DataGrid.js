@@ -264,7 +264,7 @@ App.Modules.Sites.DataGrid = class extends Colibri.UI.Grid {
                 }
             }
 
-            if(this._storageObject.params.softdeletes && this._storageObject.params.deletedautoshow) {
+            if(this._storageObject?.params?.softdeletes && this._storageObject?.params?.deletedautoshow) {
                 let dateDeletedColumn = this.header.columns.Children('datedeleted');
                 if(!dateDeletedColumn) {
                     dateDeletedColumn = this.header.columns.Add('datedeleted', '#{sites-structure-datagrid-deleted}', {width: 120});
