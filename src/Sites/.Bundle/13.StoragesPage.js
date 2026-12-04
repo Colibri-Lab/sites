@@ -72,7 +72,7 @@ App.Modules.Sites.StoragesPage = class extends Colibri.UI.Component {
         }
         const component = field.component;
         const c = Array.findObject(Object.values(Colibri.UI.Forms.Field.Components), 'className', component);
-        return c.canhaveFields;
+        return c?.canhaveFields ?? false;
         // return field.type === 'json';
     }
 
