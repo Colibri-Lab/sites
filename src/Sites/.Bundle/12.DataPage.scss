@@ -46,7 +46,7 @@
                 flex: 0 0 32px;
                 height: 32px;
                 padding: 0px;
-                border: 1px solid #c0c0c0;
+                border: var(--border-width) solid var(--buttongroup-border);
                 border-radius: 2px;
                 cursor: pointer;
                 svg {
@@ -56,12 +56,12 @@
                 }
                 &.-selected {
                     svg path {
-                        fill: #ff0000;
+                        fill: var(--buttongroup-selected-color);
                     }
                 }
                 &.ui-disabled {
                     svg path {
-                        fill: #c0c0c0;
+                        fill: var(--buttongroup-disabled-color);
                     }
                 }
             }
@@ -71,11 +71,6 @@
         }
         .app-component-split-right {
             padding-left: 20px;
-        }
-        .app-component-split-handler {
-            flex: 0 0 7px;
-            width: 7px;
-            background: #f1f1f1;
         }
         .app-ui-tree-component {
             padding-top: 0px;

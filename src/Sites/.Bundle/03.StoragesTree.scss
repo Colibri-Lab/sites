@@ -2,37 +2,19 @@
 
     .app-modules-sites-storagestree-module-node {
         .icon {
-            svg {
-                path, rect, circle, ellipse, line, polyline, polygon {
-                    &[fill="black"] {
-                        fill: #0d3855;
-                    }
-                }
-            }
+            @include icon-tint(var(--tree-icon-module));
         }
     }
 
     .app-modules-sites-storagestree-group-node {
         .icon {
-            svg {
-                path, rect, circle, ellipse, line, polyline, polygon {
-                    &[fill="black"] {
-                        fill: #daa700;
-                    }
-                }
-            }
+            @include icon-tint(var(--tree-icon-folder));
         }
     }
 
     .app-modules-sites-storagestree-storage-node {
         .icon {
-            svg {
-                path, rect, circle, ellipse, line, polyline, polygon {
-                    &[fill="black"] {
-                        fill: #26633a;
-                    }
-                }
-            }
+            @include icon-tint(var(--tree-icon-storage));
         }
     } 
 

@@ -3,14 +3,14 @@
         
         > div > .icon {
             svg path {
-                fill: #c0c0c0;
+                fill: var(--tree-icon-unpublished);
             }
         }
         
         &.published {
             > div > .icon {
                 svg path {
-                    fill: #ff9c00;
+                    fill: var(--tree-icon-published);
                 }
             }
         }   
