@@ -3,50 +3,77 @@
     flex-wrap: nowrap;
     align-items: center;
     justify-content: flex-start;
-    gap: 10px;
+    gap: 8px;
     width: auto;
-    [data-object-name="current-page"], [data-object-name="current-pagesize"] {
-        flex: 0 0 30px;
-        padding: 0px;
-        border: 0px;
+    color: var(--color-text-secondary);
+
+    [data-object-name="current-page"].app-input-component, [data-object-name="current-pagesize"].app-input-component {
+        flex: 0 0 48px;
+        min-height: 0;
+        height: var(--control-height-md);
+        padding: 0px 4px;
+        background: var(--input-bg);
+        border: var(--border-width) solid var(--input-border);
+        border-radius: var(--input-radius);
         input {
             text-align: center;
+            color: var(--input-color);
+            -moz-appearance: textfield;
+            &::-webkit-outer-spin-button, &::-webkit-inner-spin-button {
+                -webkit-appearance: none;
+                margin: 0;
+            }
         }
     }
 
-    [data-object-name="current-pagesize"] {
-        flex: 0 0 50px;
+    [data-object-name="current-pagesize"].app-input-component {
+        flex: 0 0 56px;
     }
 
     [data-object-name="max-pages"] {
-        line-height: 21px;
+        line-height: var(--control-height-md);
+        white-space: nowrap;
+        color: var(--color-text-secondary);
     }
 
     [data-object-name="left"], [data-object-name="right"], [data-object-name="reload"] {
-        width: 32px;
-        height: 32px;
-        border-radius: 3px;
-        border: 1px solid #c0c0c0;
+        width: var(--control-height-md);
+        height: var(--control-height-md);
+        flex: 0 0 auto;
+        border-radius: var(--button-radius);
+        border: var(--border-width) solid var(--button-simple-border);
+        background: var(--button-simple-bg);
+        color: var(--button-simple-color);
         &.app-component-shown {
             display: flex;
         }
         align-items: center;
         justify-content: center;
         cursor: pointer;
+        transition: background-color .15s ease, border-color .15s ease, color .15s ease;
 
         svg {
-            width: 20px;
-            height: 20px;
-        }
-
-        &.ui-disabled {
-            svg {
-                opacity: .3;
+            width: 16px;
+            height: 16px;
+            path {
+                fill: currentColor;
             }
         }
 
-    }
+        &:hover {
+            background: var(--color-surface-hover);
+            border-color: var(--color-accent);
+            color: var(--color-accent);
+        }
 
-    
+        &.ui-disabled {
+            cursor: default;
+            color: var(--color-text-disabled);
+            background: var(--button-simple-bg);
+            border-color: var(--button-simple-border);
+            opacity: .6;
+        }
+
+    }
     
 }

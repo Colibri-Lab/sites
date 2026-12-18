@@ -46,35 +46,6 @@
                     align-items: flex-start;
                     justify-content: stretch;
                     gap: 10px;
-
-                    [data-object-name="search-input"] {}
-
-                    [data-object-name="filters"] {
-                        flex: 0 0 32px;
-                        height: 32px;
-                        padding: 0px;
-                        border: var(--border-width) solid var(--buttongroup-border);
-                        border-radius: 2px;
-                        cursor: pointer;
-
-                        svg {
-                            margin: 2px;
-                            height: 26px;
-                            width: 26px;
-                        }
-
-                        &.-selected {
-                            svg path {
-                                fill: var(--buttongroup-selected-color);
-                            }
-                        }
-
-                        &.ui-disabled {
-                            svg path {
-                                fill: var(--buttongroup-disabled-color);
-                            }
-                        }
-                    }
                 }
             }
 
