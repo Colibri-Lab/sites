@@ -35,11 +35,6 @@
                     padding-left: 20px;
                 }
 
-                .app-component-split-handler {
-                    flex: 0 0 7px;
-                    width: 7px;
-                    background: #f1f1f1;
-                }
 
                 .app-ui-tree-component {
                     padding-top: 10px;
@@ -51,35 +46,6 @@
                     align-items: flex-start;
                     justify-content: stretch;
                     gap: 10px;
-
-                    [data-object-name="search-input"] {}
-
-                    [data-object-name="filters"] {
-                        flex: 0 0 32px;
-                        height: 32px;
-                        padding: 0px;
-                        border: 1px solid #c0c0c0;
-                        border-radius: 2px;
-                        cursor: pointer;
-
-                        svg {
-                            margin: 2px;
-                            height: 26px;
-                            width: 26px;
-                        }
-
-                        &.-selected {
-                            svg path {
-                                fill: #ff0000;
-                            }
-                        }
-
-                        &.ui-disabled {
-                            svg path {
-                                fill: #c0c0c0;
-                            }
-                        }
-                    }
                 }
             }
 

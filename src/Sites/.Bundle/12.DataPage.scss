@@ -39,32 +39,6 @@
             align-items: flex-start;
             justify-content: stretch;
             gap: 10px;
-            [data-object-name="search-input"] {
-                
-            }
-            [data-object-name="filters"] {
-                flex: 0 0 32px;
-                height: 32px;
-                padding: 0px;
-                border: 1px solid #c0c0c0;
-                border-radius: 2px;
-                cursor: pointer;
-                svg {
-                    margin: 2px;
-                    height: 26px;
-                    width: 26px;
-                }
-                &.-selected {
-                    svg path {
-                        fill: #ff0000;
-                    }
-                }
-                &.ui-disabled {
-                    svg path {
-                        fill: #c0c0c0;
-                    }
-                }
-            }
         }
         .app-component-split-left {
             flex: 0 0 20%;
@@ -72,14 +46,50 @@
         .app-component-split-right {
             padding-left: 20px;
         }
-        .app-component-split-handler {
-            flex: 0 0 7px;
-            width: 7px;
-            background: #f1f1f1;
-        }
         .app-ui-tree-component {
             padding-top: 0px;
         }
     }
-    
+}
+
+:is(.app-data-page-component, .app-data-window-component) [data-object-name="search-pane"] > [data-object-name="filters"] {
+    box-sizing: border-box;
+    flex: 0 0 var(--field-height);
+    height: var(--field-height);
+    align-items: center;
+    justify-content: center;
+    background-color: var(--input-bg);
+    border: var(--border-width) solid var(--input-border);
+    border-radius: var(--input-radius);
+    color: var(--input-icon);
+    cursor: pointer;
+
+    &.app-component-shown {
+        display: flex;
+    }
+
+    > svg {
+        width: var(--space-6);
+        height: var(--space-6);
+    }
+    @include icon-current-color();
+
+    &:not(.-selected, .ui-disabled):hover {
+        background-color: var(--color-surface-hover);
+        border-color: var(--field-border-hover);
+    }
+
+    &.-selected:not(.ui-disabled) {
+        background-color: var(--buttongroup-selected-bg);
+        color: var(--buttongroup-selected-color);
+    }
+
+    &.ui-disabled {
+        color: var(--buttongroup-disabled-color);
+        cursor: default;
+    }
+
+    &:not(.ui-disabled):focus-visible {
+        @include focus-ring();
+    }
 }
