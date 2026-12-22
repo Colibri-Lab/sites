@@ -1,17 +1,40 @@
 .app-manager-module-list-item-component {
+    padding: 10px 12px;
+    align-items: center;
 
-    [data-object-name="ttl"] {
+    [data-object-name="container"] {
         &.app-component-shown {
-            display: block
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+            min-width: 0;
+        }
+    }
+
+    [data-object-name="ttl2"] {
+        margin: 0;
+        padding: 0;
+        font-size: var(--font-size-md);
+        font-weight: var(--font-weight-semibold);
+        line-height: 1.35;
+        color: var(--color-text);
+        overflow-wrap: anywhere;
+
+        &.app-component-shown {
+            display: block;
         }
     }
 
     [data-object-name="nam"] {
+        font-family: var(--font-family-mono);
+        font-size: var(--font-size-xs);
+        line-height: 1.4;
+        color: var(--color-text-muted);
+        overflow-wrap: anywhere;
+
         &.app-component-shown {
-            display: block
+            display: block;
         }
     }
-
-    padding: 20px;
 
 }
